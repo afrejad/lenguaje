@@ -8,7 +8,7 @@ import json
 ROOT = Path(__file__).parent
 CONTENT = json.loads((ROOT / 'content.json').read_text())
 DATA = CONTENT['programs']
-ORIGIN = 'https://afrejad.github.io/lenguaje'
+ORIGIN = 'https://lenguajeuptc.org'
 POS = 'https://www.uptc.edu.co/sitio/portal/sitios/universidad/vic_aca/facultades/fac_educa/posg/'
 ADMISSION = 'https://www.uptc.edu.co/sitio/portal/sitios/universidad/vic_aca/adm_reg/1aspi/posg/'
 UPLOAD = 'https://apps4.uptc.edu.co/documentos-aspirantes-carga-web/'
@@ -97,8 +97,7 @@ def page(key, d):
 <footer class="shell"><div class="institutional-signature">{''.join(f'<a href="{url}" aria-label="{name}">{logo(kind)}</a>' for kind,url,name in [('uptc','https://www.uptc.edu.co/','UPTC'),('facultad','https://www.uptc.edu.co/sitio/portal/sitios/universidad/vic_aca/facultades/fac_educa/educa/','Facultad de Ciencias de la Educación'),('maestria','/maestria/','Maestría en Lingüística'),('doctorado','/doctorado/','Doctorado en Lenguaje y Cultura')])}</div><div class="footer-main"><div><strong>Área de Lenguaje · UPTC</strong><p>Facultad de Ciencias de la Educación<br>Tunja, Boyacá · Colombia</p></div><div><a class="text-link" href="/{other}/">Conocer {DATA[other]['name']}</a><button class="copy-link" type="button">Copiar enlace de este programa</button><span class="copy-status" role="status" aria-live="polite"></span></div></div><details class="sources"><summary>Documentos del programa</summary><div>{bullet([link('/assets/calendario-posgrados-2027-1.pdf','Calendario académico 2027-I'),link(req,'Requisitos oficiales del programa'),link(GUIDE,'Guía de radicación de documentos'),link(NEWSLETTER,'Boletín del Área de Lenguaje')])}</div></details><div class="footer-bottom"><span>Lenguaje · Investigación · Cultura</span><span>VIGILADA MINEDUCACIÓN</span>{link('https://www.uptc.edu.co/','uptc.edu.co')}</div></footer><script src="/assets/app.js" defer></script></body></html>'''
 
 def public_page(key, data):
-    html = page(key, data)
-    return html.replace('href="/', 'href="/lenguaje/').replace('src="/', 'src="/lenguaje/')
+    return page(key, data)
 
 for key, data in DATA.items():
     target = ROOT / 'docs' / key / 'index.html'

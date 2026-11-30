@@ -2,7 +2,10 @@
 
 Sitio de promoción de la Maestría en Lingüística y el Doctorado en Lenguaje y Cultura.
 
-Dirección: https://afrejad.github.io/lenguaje/
+Dirección: https://lenguajeuptc.org/
+
+- Maestría: https://lenguajeuptc.org/maestria/
+- Doctorado: https://lenguajeuptc.org/doctorado/
 
 ## Actualizar contenido
 
@@ -12,7 +15,7 @@ Los datos de los programas y del calendario están en `content.json`. Los textos
 python3 generate.py
 ```
 
-Publicación en GitHub Pages desde la carpeta `docs` de la rama `main`. Los enlaces internos y las tipografías usan la ruta `/lenguaje/`.
+Publicación en GitHub Pages desde la carpeta `docs` de la rama `main`. Dominio personalizado `lenguajeuptc.org`, configurado en GitHub Pages y en `docs/CNAME`. Los enlaces internos y las tipografías usan la raíz del dominio.
 
 ## Archivos
 
